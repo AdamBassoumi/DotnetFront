@@ -12,20 +12,25 @@ import { arrange, GroupBy, Shelf, spine } from '../core/shelves';
   standalone: true,
   imports: [DatePipe, FormsModule, NgClass, NgFor, NgIf, RouterLink],
   template: `
-    <main class="library">
-      <section>
-        <div class="tools">
-          <h1>{{ books ? onShelf + ' of ' + books.length + ' books on the shelf' : 'Shelves' }}</h1>
+    <main class="min-h-[calc(100vh-4.5rem)] desk:grid desk:grid-cols-[minmax(0,1fr)_21rem]">
+      <section class="px-5 pb-12 pt-6 desk:px-8 desk:pt-7">
+        <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <h1 class="flex-[1_1_18rem]">{{ books ? onShelf + ' of ' + books.length + ' books on the shelf' : 'Shelves' }}</h1>
           <input
             type="search"
+            class="field mt-0 w-60 max-desk:flex-[1_1_10rem]"
             aria-label="Search by title, author or member"
             placeholder="Title, author or member"
             [(ngModel)]="search"
             (ngModelChange)="update()"
           />
-          <fieldset class="choice" aria-label="Group the shelves by">
-            <label><input type="radio" name="group" value="genre" [(ngModel)]="groupBy" (ngModelChange)="update()" />Genre</label>
-            <label><input type="radio" name="group" value="author" [(ngModel)]="groupBy" (ngModelChange)="update()" />Author</label>
+          <fieldset class="flex rounded-md border-1.5 border-control p-0.5" aria-label="Group the shelves by">
+            <label class="relative flex min-h-[2.4rem] cursor-pointer items-center rounded px-[0.85rem] has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-[3px] has-[:focus-visible]:outline-ink">
+              <input class="absolute opacity-0" type="radio" name="group" value="genre" [(ngModel)]="groupBy" (ngModelChange)="update()" />Genre
+            </label>
+            <label class="relative flex min-h-[2.4rem] cursor-pointer items-center rounded px-[0.85rem] has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-[3px] has-[:focus-visible]:outline-ink">
+              <input class="absolute opacity-0" type="radio" name="group" value="author" [(ngModel)]="groupBy" (ngModelChange)="update()" />Author
+            </label>
           </fieldset>
         </div>
 
@@ -36,61 +41,71 @@ import { arrange, GroupBy, Shelf, spine } from '../core/shelves';
           <span *ngIf="search">Try another title, author or member.</span>
         </p>
 
-        <div class="shelves" [class.narrow]="groupBy === 'author'">
-          <section *ngFor="let shelf of shelves; trackBy: byName" class="shelf">
-            <ul>
-              <li *ngFor="let book of shelf.books; trackBy: byId">
+        <div class="flex flex-wrap gap-x-10">
+          <section
+            *ngFor="let shelf of shelves; trackBy: byName"
+            class="max-w-full pt-8"
+            [ngClass]="groupBy === 'author' ? 'min-w-44 flex-initial' : 'flex-[1_1_100%] desk:flex-[1_1_22rem]'"
+          >
+            <ul class="flex flex-wrap gap-y-6 bg-planks px-3">
+              <li class="flex h-[260px] items-end pb-2.5" *ngFor="let book of shelf.books; trackBy: byId">
                 <button
-                  [ngClass]="book.borrower ? 'gap' : 'cover-' + look(book).cover"
+                  class="grid place-items-center overflow-hidden rounded-t-[3px] py-[0.6rem] text-[1rem] leading-[1.05] transition-transform duration-[180ms] ease-out"
+                  [ngClass]="book.borrower ? gap : spineStyle + covers[look(book).cover]"
                   [style.height.px]="look(book).height"
                   [style.width.px]="look(book).width"
                   [attr.aria-pressed]="selected?.id === book.id"
                   [attr.aria-label]="book.title + (book.borrower ? ', lent to ' + book.borrower.fullName : ', on the shelf')"
                   (click)="select(book)"
                 >
-                  <span>{{ book.borrower?.fullName ?? book.title }}</span>
+                  <span class="max-h-full rotate-180 overflow-hidden [writing-mode:vertical-rl]">{{ book.borrower?.fullName ?? book.title }}</span>
                 </button>
               </li>
             </ul>
-            <h2>{{ shelf.name }}</h2>
+            <h2 class="px-3 pt-2 text-[1.0625rem]">{{ shelf.name }}</h2>
           </section>
         </div>
       </section>
 
-      <aside [class.open]="selected" aria-live="polite">
+      <!-- On a phone, the chosen book slides over the shelves from the bottom. -->
+      <aside
+        aria-live="polite"
+        class="fixed inset-x-0 bottom-0 z-10 max-h-[75vh] content-start gap-3 overflow-y-auto border-t-[6px] border-ink bg-coral-pale px-5 pb-6 pt-5 [overflow-wrap:anywhere] desk:sticky desk:inset-x-auto desk:bottom-auto desk:top-0 desk:z-auto desk:grid desk:max-h-screen desk:border-t-0 desk:px-8 desk:py-7"
+        [ngClass]="selected ? 'grid' : 'hidden'"
+      >
         <ng-container *ngIf="selected as book; else nothing">
-          <button class="close" (click)="selected = undefined">Close</button>
-          <h2>{{ book.title }}</h2>
+          <button class="-mb-11 min-h-10 justify-self-end px-1.5 underline desk:hidden" (click)="selected = undefined">Close</button>
+          <h2 class="pr-16 text-[1.6rem] tracking-[-0.02em] desk:pr-0">{{ book.title }}</h2>
           <p>{{ book.author }}</p>
-          <p class="soft">{{ book.description || 'No description yet.' }}</p>
+          <p class="text-soft">{{ book.description || 'No description yet.' }}</p>
 
-          <div *ngIf="book.borrower as borrower; else available" class="loan">
+          <div *ngIf="book.borrower as borrower; else available" class="my-3 grid gap-3 border-y border-coral-line py-4">
             <p>
               <strong>{{ borrower.fullName }}</strong> has it since {{ borrower.since | date: 'd MMMM' }}.
             </p>
-            <button class="button main" (click)="takeBack(book)">Take it back</button>
+            <button class="btn btn-main" (click)="takeBack(book)">Take it back</button>
           </div>
           <ng-template #available>
-            <form class="loan" (ngSubmit)="lend(book)">
+            <form class="my-3 grid gap-3 border-y border-coral-line py-4" (ngSubmit)="lend(book)">
               <label>
                 Lend it to
-                <select name="member" [(ngModel)]="memberId">
+                <select class="field" name="member" [(ngModel)]="memberId">
                   <option [ngValue]="null" disabled>Choose a member</option>
                   <option *ngFor="let member of members" [ngValue]="member.id">{{ member.fullName }}</option>
                 </select>
               </label>
-              <button class="button main" [disabled]="!memberId">Lend</button>
+              <button class="btn btn-main" [disabled]="!memberId">Lend</button>
             </form>
           </ng-template>
 
-          <p class="actions">
-            <a class="button" [routerLink]="['/books', book.id, 'edit']">Edit</a>
-            <button *ngIf="!book.borrower" class="button danger" (click)="remove(book)">Delete</button>
+          <p class="flex gap-[0.6rem]">
+            <a class="btn hover:bg-coral-light" [routerLink]="['/books', book.id, 'edit']">Edit</a>
+            <button *ngIf="!book.borrower" class="btn btn-danger hover:bg-coral-light" (click)="remove(book)">Delete</button>
           </p>
         </ng-container>
         <ng-template #nothing>
-          <h2>Pick a book</h2>
-          <p class="soft">Lend it, take it back or change it. A gap on a shelf shows who has the book.</p>
+          <h2 class="pr-16 text-[1.6rem] tracking-[-0.02em] desk:pr-0">Pick a book</h2>
+          <p class="text-soft">Lend it, take it back or change it. A gap on a shelf shows who has the book.</p>
         </ng-template>
       </aside>
     </main>
@@ -106,6 +121,20 @@ export class ShelvesPage implements OnInit {
   search = '';
   failed = false;
   readonly look = spine;
+
+  // How a book looks on the shelf, and the gap that a lent one leaves.
+  readonly spineStyle = 'shadow-spine font-semibold hover:-translate-y-2 aria-pressed:-translate-y-[18px] ';
+  readonly covers = [
+    'bg-coral text-ink',
+    'bg-cover-plum text-white',
+    'bg-cover-teal text-white',
+    'bg-cover-gold text-ink',
+    'bg-cover-navy text-white',
+    'bg-cover-sand text-ink',
+    'bg-cover-green text-white',
+  ];
+  readonly gap =
+    'border-2 border-b-0 border-dashed border-control font-medium text-soft hover:border-ink hover:bg-coral-pale hover:text-ink aria-pressed:border-ink aria-pressed:bg-coral-pale aria-pressed:text-ink';
 
   constructor(
     private library: Library,

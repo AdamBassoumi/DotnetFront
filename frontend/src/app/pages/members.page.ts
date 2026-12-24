@@ -11,22 +11,22 @@ import { Notices } from '../core/notices.service';
   standalone: true,
   imports: [FormsModule, NgFor, NgIf, RouterLink],
   template: `
-    <main class="narrow">
-      <h1>Members</h1>
-      <form class="inline" (ngSubmit)="add()">
-        <label>Full name <input name="fullName" maxlength="120" required [(ngModel)]="fullName" /></label>
-        <button class="button main" [disabled]="!fullName.trim()">Add</button>
+    <main class="mx-auto max-w-[38rem] px-5 pb-16 pt-9">
+      <h1 class="mb-6">Members</h1>
+      <form class="flex items-end gap-3" (ngSubmit)="add()">
+        <label class="flex-1">Full name <input class="field" name="fullName" maxlength="120" required [(ngModel)]="fullName" /></label>
+        <button class="btn btn-main" [disabled]="!fullName.trim()">Add</button>
       </form>
       <p *ngIf="failed" class="empty"><strong>The library is not answering</strong>Check that the backend is running.</p>
       <p *ngIf="members && !members.length" class="empty"><strong>No members yet</strong>Add one to lend a book.</p>
-      <ul class="members">
-        <li *ngFor="let member of members">
+      <ul class="mt-7">
+        <li class="flex min-h-16 items-center justify-between gap-4 border-t border-line" *ngFor="let member of members">
           <strong>{{ member.fullName }}</strong>
           <a *ngIf="member.borrowedBooks; else free" routerLink="/" [queryParams]="{ search: member.fullName }">
             {{ member.borrowedBooks }} {{ member.borrowedBooks === 1 ? 'book' : 'books' }}
           </a>
           <ng-template #free>
-            <button class="button danger" [attr.aria-label]="'Delete ' + member.fullName" (click)="remove(member)">Delete</button>
+            <button class="btn btn-danger" [attr.aria-label]="'Delete ' + member.fullName" (click)="remove(member)">Delete</button>
           </ng-template>
         </li>
       </ul>
