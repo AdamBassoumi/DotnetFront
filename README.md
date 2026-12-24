@@ -1,27 +1,68 @@
-# Library
+# ShelfMaster
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.1.3.
+A small library desk: see which books are on the shelf, lend them to members and
+take them back. A gap on a shelf shows who has the book.
 
-## Development server
+University project, reworked since: the pages were redesigned and the .NET backend
+was added to this repository.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+![Demo: a book is lent and leaves a gap, another comes back, then a search](docs/demo.gif)
 
-## Code scaffolding
+**Built with** Angular, ASP.NET Core and SQLite.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Try it
 
-## Build
+The demo runs in the browser alone, and only needs Node 18+. A reload starts it again.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+cd frontend
+npm install
+npm run demo
+```
 
-## Running unit tests
+Open <http://localhost:4200>. The books are classics; the members are made up.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## With the backend
 
-## Running end-to-end tests
+Needs the .NET 8 SDK. The data is kept in a SQLite file, created on the first start.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+```bash
+cd backend
+dotnet run --project ShelfMaster.Api
+```
 
-## Further help
+```bash
+cd frontend
+npm start
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+![Shelves by genre, with one lent book selected](docs/shelves.jpg)
+
+## How it is organised
+
+```
+backend/
+  ShelfMaster.Api        controllers, error answers, first books
+  ShelfMaster.Services   the rules: who may borrow, return or delete what
+  ShelfMaster.Data       books, authors, members and the database
+  ShelfMaster.Tests
+frontend/src/app/
+  core/    calls to the backend, how books are put on shelves
+  pages/   shelves, book form, members
+  demo/    the backend's answers, for the demo
+```
+
+- A lent book cannot be lent again or deleted, and neither can a member who still has books.
+- If two people lend the same book at the same moment, the second one is refused.
+- An author disappears with their last book.
+
+## Tests
+
+```bash
+cd backend && dotnet test
+cd frontend && npm test
+```
+
+## Known limit
+
+There is no login: anyone who can open the page can use it.

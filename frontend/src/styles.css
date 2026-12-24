@@ -1,0 +1,515 @@
+@import '@fontsource-variable/familjen-grotesk';
+
+:root {
+  --ink: #2a141a;
+  --soft: #6d5359;
+  --coral: #ff7757;
+  --coral-pale: #ffe9e2;
+  --line: #ead9d4;
+  --control: #98797f;
+  --red: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1.0625rem/1.5 'Familjen Grotesk Variable', system-ui, sans-serif;
+  accent-color: var(--ink);
+}
+
+h1,
+h2,
+p,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background: var(--coral);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  min-height: 4.5rem;
+  padding: 0.6rem 2rem;
+  background: var(--coral);
+}
+
+.logo img {
+  display: block;
+  width: 10.5rem;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+nav a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:not(.button):hover,
+nav .on {
+  text-decoration: underline !important;
+  text-decoration-thickness: 3px !important;
+  text-underline-offset: 0.4em;
+}
+
+nav .button {
+  margin-left: 0.5rem;
+}
+
+/* The library */
+
+.library {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  min-height: calc(100vh - 4.5rem);
+}
+
+.library > section {
+  padding: 1.75rem 2rem 3rem;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.tools h1 {
+  flex: 1 1 18rem;
+}
+
+.tools input[type='search'] {
+  width: 15rem;
+  margin: 0;
+}
+
+.shelves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2.5rem;
+}
+
+.shelf {
+  flex: 1 1 22rem;
+  max-width: 100%;
+  padding-top: 2rem;
+}
+
+.narrow .shelf {
+  flex: 0 1 auto;
+  min-width: 11rem;
+}
+
+.shelf ul {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 24px;
+  padding: 0 0.75rem;
+  /* A plank under every row of books: 250px of books, 10px of wood, 24px of gap. */
+  background: repeating-linear-gradient(transparent 0 250px, var(--ink) 250px 260px, transparent 260px 284px);
+}
+
+.shelf li {
+  display: flex;
+  align-items: flex-end;
+  height: 260px;
+  padding-bottom: 10px;
+}
+
+.shelf h2 {
+  padding: 0.5rem 0.75rem 0;
+  font-size: 1.0625rem;
+}
+
+.shelf button {
+  display: grid;
+  overflow: hidden;
+  padding: 0.6rem 0;
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  box-shadow:
+    inset -3px 0 0 rgb(0 0 0 / 14%),
+    inset 0 14px 0 -8px rgb(255 255 255 / 28%);
+  font: 600 1rem/1.05 'Familjen Grotesk Variable', system-ui, sans-serif;
+  cursor: pointer;
+  place-items: center;
+  transition: transform 180ms ease-out;
+}
+
+.shelf button span {
+  max-height: 100%;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.shelf button:hover {
+  transform: translateY(-8px);
+}
+
+.shelf button[aria-pressed='true'] {
+  transform: translateY(-18px);
+}
+
+.shelf .gap {
+  border: 2px dashed var(--control);
+  border-bottom: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--soft);
+  font-weight: 500;
+}
+
+.shelf .gap:hover,
+.shelf .gap[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--coral-pale);
+  color: var(--ink);
+  transform: none;
+}
+
+.cover-0 { background: #ff7757; color: #2a141a; }
+.cover-1 { background: #5b2a4a; color: #fff; }
+.cover-2 { background: #1b6770; color: #fff; }
+.cover-3 { background: #f3b52f; color: #2a141a; }
+.cover-4 { background: #28406e; color: #fff; }
+.cover-5 { background: #f1dcc0; color: #2a141a; }
+.cover-6 { background: #2f6a4c; color: #fff; }
+
+aside {
+  padding: 1.75rem 2rem;
+  background: var(--coral-pale);
+}
+
+.library aside {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  max-height: 100vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+aside h2 {
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+.loan {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+  padding: 1rem 0;
+  border-block: 1px solid #e3bfb4;
+}
+
+.close {
+  display: none;
+}
+
+/* Members and forms */
+
+main.narrow {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 4rem;
+}
+
+.narrow h1 {
+  margin-bottom: 1.5rem;
+}
+
+.members {
+  margin-top: 1.75rem;
+}
+
+.members li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+  border-top: 1px solid var(--line);
+}
+
+.inline {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.inline label {
+  flex: 1;
+}
+
+.fields {
+  display: grid;
+  gap: 1.1rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input:not([type='radio']),
+textarea,
+select {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--control);
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.choice {
+  display: flex;
+  padding: 2px;
+  border: 1.5px solid var(--control);
+  border-radius: 6px;
+}
+
+.choice label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.4rem;
+  padding: 0 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.choice label:has(:checked) {
+  background: var(--ink);
+  color: #fff;
+}
+
+.choice label:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--coral-pale);
+}
+
+aside .button:not(.main):hover {
+  background: #ffd5c8;
+}
+
+.button.main {
+  background: var(--ink);
+  color: #fff;
+}
+
+.button.main:hover {
+  background: #54303a;
+}
+
+.button.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.button:disabled {
+  border-color: transparent;
+  background: #e7dcd9;
+  color: #6d5a5e;
+  cursor: not-allowed;
+}
+
+.empty {
+  padding: 3.5rem 1rem;
+  text-align: center;
+}
+
+.empty strong {
+  display: block;
+  font-size: 1.3rem;
+}
+
+.notice {
+  position: fixed;
+  z-index: 20;
+  bottom: 1.25rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem 0.75rem 0.5rem 1.1rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  transform: translateX(-50%);
+}
+
+.notice.error {
+  background: #96201a;
+}
+
+.notice button {
+  min-height: 2.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 60rem) {
+  header {
+    padding-inline: 1.25rem;
+  }
+
+  .logo img {
+    width: 8.5rem;
+  }
+
+  nav a:not(.button) {
+    padding: 0 0.5rem;
+  }
+
+  .library {
+    display: block;
+  }
+
+  .library > section {
+    padding: 1.5rem 1.25rem 3rem;
+  }
+
+  .tools input[type='search'] {
+    flex: 1 1 10rem;
+  }
+
+  /* The chosen book slides in from the bottom, over the shelves. */
+  .library aside {
+    position: fixed;
+    z-index: 10;
+    inset: auto 0 0;
+    display: none;
+    max-height: 75vh;
+    padding: 1.25rem 1.25rem 1.5rem;
+    border-top: 6px solid var(--ink);
+  }
+
+  .library aside.open {
+    display: grid;
+  }
+
+  .close {
+    display: block;
+    justify-self: end;
+    min-height: 2.5rem;
+    margin-bottom: -2.75rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  aside h2 {
+    padding-right: 4rem;
+  }
+
+  .shelf {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
