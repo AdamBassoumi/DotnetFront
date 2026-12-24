@@ -8,7 +8,7 @@ was added to this repository.
 
 ![Demo: a book is lent and leaves a gap, another comes back, then a search](docs/demo.gif)
 
-**Built with** Angular, ASP.NET Core and SQLite.
+**Built with** Angular, Tailwind CSS, ASP.NET Core and SQLite.
 
 ## Try it
 
